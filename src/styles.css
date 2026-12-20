@@ -3,3 +3,28 @@
 @media(max-width:800px){.topbar{height:66px;padding:0 5%}.topbar nav{gap:15px}.nav-link{font-size:10px}.bag-button{font-size:10px;padding:9px}.hero{padding:65px 7% 60px;grid-template-columns:1fr .8fr;min-height:590px}.hero-art{height:390px}.art-paper{height:340px}.sprig-one{left:32px;top:48px}.sprig-two{right:18px;top:65px}.hero-stamp{right:-10px;bottom:10px}.section-pad{padding:78px 7%}.flower-grid{grid-template-columns:repeat(2,1fr);gap:30px 18px}.flower-art{height:220px}.studio{gap:5%}.keepsake-sprig{right:5%;opacity:.35}.footer-top{grid-template-columns:1fr 1fr}.footer-top form{grid-column:1/-1;max-width:360px}}
 @media(max-width:560px){.topbar{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 5%;gap:8px}.wordmark{font-size:22px}.topbar nav{order:3;width:100%;justify-content:space-between;gap:8px}.nav-link{font-size:10px}.bag-button{margin-left:auto}.hero{display:flex;flex-direction:column;align-items:stretch;padding:58px 7% 65px;gap:10px}.hero h1{font-size:57px}.hero-text{font-size:13px;margin:20px 0 24px}.hero-art{height:330px;margin:0 auto;width:100%;max-width:340px}.art-paper{height:295px;width:255px}.sprig-one{left:34px;top:45px;width:140px;height:230px}.sprig-two{right:20px;top:50px;width:120px;height:210px}.art-caption{bottom:56px;font-size:14px}.art-caption i{font-size:18px}.hero-stamp{right:0;bottom:0;width:70px;height:70px}.hero-bottom{left:7%;right:7%;font-size:7px}.intro-strip{min-height:84px;gap:13px}.intro-strip p{font-size:19px}.section-pad{padding:70px 7%}.section-heading{display:block;margin-bottom:35px}.section-heading h2,.studio h2,.keepsakes h2{font-size:47px}.section-aside{margin-top:20px}.flower-grid{gap:26px 13px}.flower-art{height:175px}.flower-art .sprig{height:150px;width:100px}.flower-info h3{font-size:17px}.flower-info p{font-size:9px;line-height:1.4;max-width:130px}.flower-note{font-size:10px}.studio{display:flex;flex-direction:column;align-items:stretch;gap:48px}.studio-copy>p:not(.eyebrow){max-width:100%}.preview-card{min-height:315px}.keepsakes{min-height:440px}.keepsake-sprig{right:-35px;top:105px;width:155px;opacity:.24}.keepsake-copy{max-width:300px;position:relative;z-index:1}.footer-top{display:flex;flex-direction:column;gap:16px}.footer-top form{width:100%;max-width:none;margin-top:15px}.footer-bottom{gap:14px;line-height:1.6;flex-wrap:wrap}.footer-bottom span:last-child{text-align:right}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Botanical illustration and bouquet composition refinement */
+.flower-art{background:radial-gradient(ellipse at 50% 42%,#f8f5ed 0,#efeee5 68%,#e8e7dc 100%);border:1px solid #e4e1d5}
+.flower-art-2{background:radial-gradient(ellipse at 50% 42%,#faf5f1 0,#f0eee8 70%,#e9e5df 100%)}
+.flower-art-3{background:radial-gradient(ellipse at 50% 42%,#f5f6ee 0,#e9ede4 70%,#e0e7dc 100%)}
+.flower-art-4{background:radial-gradient(ellipse at 50% 42%,#faf5ef 0,#f0eae2 70%,#e7ded4 100%)}
+.flower-illustration{display:block;width:min(78%,190px);height:90%;overflow:visible;filter:drop-shadow(0 5px 4px rgba(63,70,53,.08))}
+.flower-art .flower-illustration{width:min(82%,190px);height:94%}
+.flower-card{position:relative}.flower-info{gap:8px}
+.bouquet-art{position:relative;width:100%;height:174px;margin:22px 0 4px;overflow:hidden;isolation:isolate}
+.bouquet-paper{position:absolute;z-index:0;bottom:-32px;left:50%;width:178px;height:142px;transform:translateX(-50%) perspective(90px) rotateX(-5deg);background:linear-gradient(105deg,#d8d0bd,#f0e9d9 48%,#d5cbb8);clip-path:polygon(13% 0,87% 0,100% 100%,0 100%)}
+.bouquet-paper:before{content:'';position:absolute;inset:8px 12px;border:1px solid rgba(255,255,255,.55);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.bouquet-ribbon{position:absolute;z-index:4;bottom:37px;left:50%;width:42px;height:18px;transform:translateX(-50%);border:2px solid #a47b68;border-radius:50%;background:#c49a83}
+.bouquet-ribbon:after{content:'';position:absolute;left:14px;top:10px;width:13px;height:27px;border-left:2px solid #a47b68;border-right:2px solid #a47b68;transform:rotate(8deg)}
+.bouquet-stem{position:absolute;z-index:2;bottom:48px;left:50%;width:95px;height:154px;transform-origin:50% 100%}
+.bouquet-stem .flower-illustration{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(45,52,42,.1))}
+.bouquet-stem.stem-0{transform:translateX(-78%) rotate(-20deg) scale(.83)}
+.bouquet-stem.stem-1{transform:translateX(-22%) rotate(17deg) scale(.9)}
+.bouquet-stem.stem-2{transform:translateX(-50%) rotate(-3deg) scale(1.02)}
+.bouquet-stem.stem-3{transform:translateX(-45%) rotate(30deg) scale(.76)}
+.bouquet-empty{position:absolute;z-index:3;inset:12px 0 50px;display:grid;place-content:center;text-align:center;font:italic 14px/1.5 var(--serif);color:#9a9b8b}
+.bouquet-art:not(.has-flowers) .bouquet-paper{opacity:.42}
+.preview-flower-row{font:italic 13px/1.5 var(--serif);margin:6px 0 16px;color:#78866d;max-width:100%}
+.preview-card{padding-top:28px}
+@media(max-width:560px){.flower-art{height:185px}.flower-art .flower-illustration{width:min(86%,170px);height:96%}.bouquet-art{height:165px}.bouquet-stem{width:88px;height:146px}}
