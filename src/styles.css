@@ -28,3 +28,13 @@
 .preview-flower-row{font:italic 13px/1.5 var(--serif);margin:6px 0 16px;color:#78866d;max-width:100%}
 .preview-card{padding-top:28px}
 @media(max-width:560px){.flower-art{height:185px}.flower-art .flower-illustration{width:min(86%,170px);height:96%}.bouquet-art{height:165px}.bouquet-stem{width:88px;height:146px}}
+
+
+/* Expanded botanical library: a considered, airy 20-flower grid */
+.flower-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+.flower-art{min-height:235px}
+.flower-info h3{font-size:19px}
+.flower-colors{font:9px var(--mono);letter-spacing:.35px;color:#9a8068;margin-top:6px}
+.flower-art .flower-illustration{width:min(84%,190px);height:94%}
+@media(max-width:800px){.flower-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px}}
+@media(max-width:560px){.flower-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 13px}.flower-art{height:185px;min-height:185px}.flower-info h3{font-size:16px}.flower-colors{font-size:8px;line-height:1.5}}
