@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import FlowerIllustration from './components/FlowerIllustration.jsx';
 
 const flowers = [
   { name: 'Garden Rose', meaning: 'Gratitude & enduring affection', note: 'A timeless bloom for words that stay.' },
@@ -59,7 +60,7 @@ export default function App() {
     <section className="collection section-pad" id="collection">
       <div className="section-heading"><div><p className="eyebrow">THE BOTANICAL LIBRARY · 01</p><h2>Flowers with<br/><em>something to say.</em></h2></div><p className="section-aside">Every bloom carries a little meaning. Find the one that says what you might not know how to put into words.</p></div>
       <div className="flower-grid">{flowers.map((flower, i) => <article className="flower-card" key={flower.name}>
-        <div className={`flower-art flower-art-${i + 1}`}><span className="flower-index">0{i + 1}</span><Sprig/></div>
+        <div className={`flower-art flower-art-${i + 1}`}><span className="flower-index">0{i + 1}</span><FlowerIllustration species={flower.name}/></div>
         <div className="flower-info"><div><h3>{flower.name}</h3><p>{flower.meaning}</p></div><button aria-label={`Add ${flower.name} to bouquet`} className={selected.includes(flower.name) ? 'add-flower added' : 'add-flower'} onClick={() => setSelected(old => old.includes(flower.name) ? old.filter(x => x !== flower.name) : [...old, flower.name])}>{selected.includes(flower.name) ? '✓' : '+'}</button></div>
         <p className="flower-note">{flower.note}</p>
       </article>)}</div>
