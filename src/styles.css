@@ -104,3 +104,27 @@ html{scroll-padding-top:112px}
   .bouquet-back-wrap{width:180px}
   .bouquet-paper{width:168px}
 }
+
+
+/* Bouquet correction: one continuous wrapper and an irregular, hand-gathered silhouette */
+.bouquet-back-wrap{display:none!important}
+.bouquet-paper{z-index:5;bottom:-31px;left:50%;width:176px;height:139px;transform:translateX(-50%);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);background:linear-gradient(100deg,#d2c5ad 0%,#eee5d4 22%,#f5eddf 49%,#e5dac7 75%,#cfc2aa 100%);filter:drop-shadow(0 4px 4px rgba(54,49,39,.16))}
+.bouquet-paper:before{content:"";position:absolute;inset:8px 10px 13px;border:1px solid rgba(255,255,255,.55);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.paper-fold{z-index:1;top:0;height:100%;width:54%;opacity:.8}
+.paper-fold-left{left:0;background:linear-gradient(115deg,rgba(255,255,255,.52),rgba(255,255,255,0) 72%);clip-path:polygon(0 0,100% 0,47% 100%,0 100%)}
+.paper-fold-right{right:0;background:linear-gradient(245deg,rgba(126,108,82,.13),transparent 70%);clip-path:polygon(0 0,100% 0,100% 100%,54% 100%)}
+.bouquet-stem{bottom:48px;height:184px;width:92px;transform-origin:50% 100%}
+.bouquet-stem.stem-0{left:calc(50% - 47px);transform:translate(-50%,-8px) rotate(-34deg) scale(.72)}
+.bouquet-stem.stem-1{left:calc(50% + 39px);transform:translate(-50%,-18px) rotate(31deg) scale(.77)}
+.bouquet-stem.stem-2{left:calc(50% - 13px);transform:translate(-50%,-31px) rotate(-12deg) scale(.94)}
+.bouquet-stem.stem-3{left:calc(50% + 14px);transform:translate(-50%,-2px) rotate(20deg) scale(.82)}
+.bouquet-stem.stem-4{left:calc(50% - 59px);transform:translate(-50%,3px) rotate(-45deg) scale(.66)}
+.bouquet-stem.stem-5{left:calc(50% + 57px);transform:translate(-50%,-12px) rotate(43deg) scale(.68)}
+.bouquet-stem.stem-6{left:calc(50% + 1px);transform:translate(-50%,-38px) rotate(4deg) scale(.98)}
+.bouquet-ribbon{z-index:7;bottom:40px}
+.bouquet-art.has-flowers .bouquet-paper{opacity:1}
+.bouquet-art:not(.has-flowers) .bouquet-paper{opacity:.55}
+@media(max-width:560px){
+ .bouquet-stem{height:180px;width:88px;bottom:48px}
+ .bouquet-paper{width:170px;height:139px}
+}
