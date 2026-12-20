@@ -108,7 +108,20 @@ export default function FlowerIllustration({species,className=''}) {
       <radialGradient id={`petal-${id}`} cx="38%" cy="27%" r="78%"><stop stopColor={f.glow}/><stop offset=".48" stopColor={f.petal}/><stop offset="1" stopColor={f.shadow}/></radialGradient>
       <linearGradient id={`leafFill-${id}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d4d9bd"/><stop offset=".48" stopColor="#93a486"/><stop offset="1" stopColor="#60775f"/></linearGradient>
       <filter id={`soft-${id}`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".45"/></filter>
+      <filter id={`watercolor-${id}`} x="-18%" y="-18%" width="136%" height="136%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".028 .045" numOctaves="3" seed="7" result="paperGrain"/>
+        <feDisplacementMap in="SourceGraphic" in2="paperGrain" scale="1.25" xChannelSelector="R" yChannelSelector="G" result="softEdges"/>
+        <feGaussianBlur in="softEdges" stdDeviation=".22" result="softWash"/>
+        <feBlend in="softWash" in2="SourceGraphic" mode="multiply"/>
+      </filter>
+      <radialGradient id={`wash-${id}`} cx="50%" cy="45%" r="55%">
+        <stop stopColor={f.glow} stopOpacity=".24"/>
+        <stop offset=".72" stopColor={f.petal} stopOpacity=".08"/>
+        <stop offset="1" stopColor={f.petal} stopOpacity="0"/>
+      </radialGradient>
     </defs>
+    <ellipse cx="96" cy="116" rx="79" ry="91" fill={`url(#wash-${id})`} opacity=".8"/>
+    <g filter={`url(#watercolor-${id})`}>
     <path d="M96 280C91 232 103 183 96 133C92 104 94 88 96 73" fill="none" stroke="#657d62" strokeWidth="2.5" strokeLinecap="round"/>
     <path d="M95 263Q79 250 66 229M98 235Q119 218 132 198M95 202Q75 185 67 162" fill="none" stroke="#839277" strokeWidth="1.2"/>
     <Leaf x={94} y={251} rotate={-54} scale={.82} leafId={`leafFill-${id}`}/><Leaf x={98} y={224} rotate={48} scale={.78} leafId={`leafFill-${id}`}/><Leaf x={94} y={190} rotate={-42} scale={.67} leafId={`leafFill-${id}`}/>
@@ -116,5 +129,9 @@ export default function FlowerIllustration({species,className=''}) {
     {spray?<SprayBloom type={f.type} petal={f.petal} shadow={f.shadow} glow={f.glow} grad={grad}/>:<MainBloom type={f.type} petal={f.petal} shadow={f.shadow} glow={f.glow} count={f.count} grad={grad}/>}
     <g fill="none" stroke={f.glow} strokeWidth=".8" opacity=".7"><path d="M76 84Q89 94 92 111M115 79Q125 93 119 109M65 111Q78 117 85 116"/></g>
     <path d="M94 280Q98 284 104 281" stroke="#71836a" strokeWidth="1.2" fill="none"/>
+    </g>
+    <g opacity=".16" fill="none" stroke={f.glow} strokeWidth="1.1" strokeLinecap="round">
+      <path d="M48 143Q62 127 74 132M118 58Q133 70 137 86M53 208Q63 196 76 199"/>
+    </g>
   </svg>;
 }
