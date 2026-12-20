@@ -6,8 +6,20 @@
     <meta name="theme-color" content="#f7f4ec" />
     <meta name="description" content="Thoughtful digital gifts, gathered with meaning. Flowers, words, and keepsakes made personal." />
     <title>Dear, Always — Gifts gathered with meaning</title>
+    <style>
+      body { margin: 0; background: #f7f4ec; color: #354238; font-family: Georgia, serif; }
+      #startup-status { box-sizing: border-box; max-width: 620px; margin: 12vh auto; padding: 28px 24px; text-align: center; }
+      #startup-status h1 { font-size: 28px; font-weight: 400; }
+      #startup-status p { font: 15px/1.7 Arial, sans-serif; color: #687468; }
+      #startup-status small { display: block; margin-top: 18px; color: #8a7562; font: 12px/1.6 Arial, sans-serif; }
+    </style>
   </head>
   <body>
+    <div id="startup-status" role="status" aria-live="polite">
+      <h1>Dear, Always</h1>
+      <p id="startup-message">Our little flower shop is opening…</p>
+      <small>If this message stays here, the app has not finished starting. Please share this screen with us so we can diagnose it.</small>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
