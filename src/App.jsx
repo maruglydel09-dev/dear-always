@@ -2,10 +2,26 @@ import React, { useState } from 'react';
 import FlowerIllustration from './components/FlowerIllustration.jsx';
 
 const flowers = [
-  { name: 'Garden Rose', meaning: 'Gratitude & enduring affection', note: 'A timeless bloom for words that stay.' },
-  { name: 'Sweet Pea', meaning: 'A lovely goodbye & gratitude', note: 'Delicate, fragrant, and quietly thoughtful.' },
-  { name: 'Cosmos', meaning: 'Harmony & peacefulness', note: 'For someone who makes life feel lighter.' },
-  { name: 'Anemone', meaning: 'Anticipation & sincerity', note: 'A little wonder with a graceful presence.' },
+  { name: 'Garden Rose', meaning: 'Gratitude & enduring affection', note: 'A timeless bloom for words that stay.', color: 'Blush · coral · cream' },
+  { name: 'Sweet Pea', meaning: 'A lovely goodbye & gratitude', note: 'Delicate, fragrant, and quietly thoughtful.', color: 'Pink · lilac · ivory' },
+  { name: 'Cosmos', meaning: 'Harmony & peacefulness', note: 'For someone who makes life feel lighter.', color: 'White · rose · magenta' },
+  { name: 'Anemone', meaning: 'Anticipation & sincerity', note: 'A little wonder with a graceful presence.', color: 'Ivory · wine · violet' },
+  { name: 'Peony', meaning: 'Good wishes & happy beginnings', note: 'A generous, many-layered garden favourite.', color: 'Soft pink · coral · white' },
+  { name: 'Tulip', meaning: 'Perfect love & fresh starts', note: 'A graceful cup-shaped bloom in spring colours.', color: 'Apricot · red · lilac' },
+  { name: 'Ranunculus', meaning: 'Radiant charm', note: 'Tightly layered petals, like little paper lanterns.', color: 'Butter · peach · rose' },
+  { name: 'Dahlia', meaning: 'Inner strength & creativity', note: 'A sculptural flower with a thousand details.', color: 'Burgundy · blush · cream' },
+  { name: 'Hydrangea', meaning: 'Heartfelt gratitude', note: 'A cloud of tiny four-petal florets.', color: 'Blue · lilac · antique pink' },
+  { name: 'Lavender', meaning: 'Calm & devotion', note: 'Slender fragrant sprigs for a quiet finishing touch.', color: 'Violet · dusty purple' },
+  { name: "Baby's Breath", meaning: 'Everlasting love', note: 'Airy little blossoms that soften every bouquet.', color: 'White · blush' },
+  { name: 'Lily of the Valley', meaning: 'A return to happiness', note: 'Tiny bell flowers on gently arching stems.', color: 'Porcelain white' },
+  { name: 'Marigold', meaning: 'Warmth & creativity', note: 'Golden ruffled petals with a sunny presence.', color: 'Golden yellow · burnt orange' },
+  { name: 'Poppy', meaning: 'Remembrance & imagination', note: 'Silky, tissue-thin petals around a dark centre.', color: 'Scarlet · peach · cream' },
+  { name: 'Iris', meaning: 'Wisdom & hope', note: 'Distinctive falls and upright standards.', color: 'Indigo · violet · pale blue' },
+  { name: 'Forget-me-not', meaning: 'True remembrance', note: 'Tiny five-petal blue flowers, made for little spaces.', color: 'Sky blue · white · yellow' },
+  { name: 'Chamomile', meaning: 'Patience & comfort', note: 'Cheerful little daisies with sunny centres.', color: 'White · butter yellow' },
+  { name: 'Bluebell', meaning: 'Gratitude & humility', note: 'Delicate bells that bring a woodland touch.', color: 'Periwinkle · blue' },
+  { name: 'Stock', meaning: 'A happy, lasting bond', note: 'A tall flowering spike with clustered ruffled florets.', color: 'Mauve · cream · rose' },
+  { name: 'Waxflower', meaning: 'Lasting affection', note: 'Tiny starry blooms with fine evergreen foliage.', color: 'White · soft pink' },
 ];
 
 const nav = ['The collection', 'Bouquet studio', 'Custom keepsakes'];
@@ -61,10 +77,10 @@ export default function App() {
       <div className="section-heading"><div><p className="eyebrow">THE BOTANICAL LIBRARY · 01</p><h2>Flowers with<br/><em>something to say.</em></h2></div><p className="section-aside">Every bloom carries a little meaning. Find the one that says what you might not know how to put into words.</p></div>
       <div className="flower-grid">{flowers.map((flower, i) => <article className="flower-card" key={flower.name}>
         <div className={`flower-art flower-art-${i + 1}`}><span className="flower-index">0{i + 1}</span><FlowerIllustration species={flower.name}/></div>
-        <div className="flower-info"><div><h3>{flower.name}</h3><p>{flower.meaning}</p></div><button aria-label={`Add ${flower.name} to bouquet`} className={selected.includes(flower.name) ? 'add-flower added' : 'add-flower'} onClick={() => setSelected(old => old.includes(flower.name) ? old.filter(x => x !== flower.name) : [...old, flower.name])}>{selected.includes(flower.name) ? '✓' : '+'}</button></div>
+        <div className="flower-info"><div><h3>{flower.name}</h3><p>{flower.meaning}</p><p className="flower-colors">{flower.color}</p></div><button aria-label={`Add ${flower.name} to bouquet`} className={selected.includes(flower.name) ? 'add-flower added' : 'add-flower'} onClick={() => setSelected(old => old.includes(flower.name) ? old.filter(x => x !== flower.name) : [...old, flower.name])}>{selected.includes(flower.name) ? '✓' : '+'}</button></div>
         <p className="flower-note">{flower.note}</p>
       </article>)}</div>
-      <p className="collection-footnote">A first glimpse of the collection · More botanical studies are on their way.</p>
+      <p className="collection-footnote">20 botanical varieties · from statement blooms to the tiniest finishing flowers.</p>
     </section>
 
     <section className="studio section-pad" id="studio">
