@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import FlowerIllustration from './components/FlowerIllustration.jsx';
 
 const flowers = [
@@ -44,6 +44,16 @@ export default function App() {
   const [subscribed, setSubscribed] = useState(false);
   const [selected, setSelected] = useState([]);
 
+  useEffect(() => {
+    const sections = nav.map(item => document.getElementById(item === 'The collection' ? 'collection' : item === 'Bouquet studio' ? 'studio' : 'keepsakes')).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.id === 'collection' ? nav[0] : visible.target.id === 'studio' ? nav[1] : nav[2]);
+    }, { rootMargin: '-105px 0px -52% 0px', threshold: [0, .15, .35, .6] });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const jump = (item) => {
     setActive(item);
     document.getElementById(item === 'The collection' ? 'collection' : item === 'Bouquet studio' ? 'studio' : 'keepsakes')?.scrollIntoView({ behavior: 'smooth' });
@@ -52,7 +62,7 @@ export default function App() {
   return <main>
     <header className="topbar">
       <a className="wordmark" href="#top" onClick={() => setActive('The collection')}>dear, always<span>✳</span></a>
-      <nav aria-label="Main navigation">{nav.map(item => <button key={item} className={active === item ? 'nav-link active' : 'nav-link'} onClick={() => jump(item)}>{item}</button>)}</nav>
+      <nav aria-label="Main navigation">{nav.map(item => <button key={item} aria-current={active === item ? 'location' : undefined} className={active === item ? 'nav-link active' : 'nav-link'} onClick={() => jump(item)}>{item}</button>)}</nav>
       <button className="bag-button" onClick={() => jump('Bouquet studio')}>Your bouquet <span>({selected.length})</span></button>
     </header>
 
@@ -85,7 +95,7 @@ export default function App() {
 
     <section className="studio section-pad" id="studio">
       <div className="studio-copy"><p className="eyebrow">YOUR LITTLE WORKSHOP · 02</p><h2>Gather a few<br/><em>good things.</em></h2><p>Build a bouquet around a person, a memory, or a feeling. Pick your flowers first; we'll help you bring the details together.</p><button className="light-button" onClick={() => jump('The collection')}>Choose your flowers <span>↗</span></button></div>
-      <div className="studio-preview"><div className="preview-card"><span className="preview-kicker">A NOTE FOR SOMEONE</span><div className={`bouquet-art ${selected.length ? 'has-flowers' : ''}`} aria-label="Your bouquet preview"><div className="bouquet-paper"/><div className="bouquet-ribbon"/>{selected.length ? selected.map((f,i)=><div key={f} className={`bouquet-stem stem-${i%4}`}><FlowerIllustration species={f}/></div>) : <div className="bouquet-empty">Choose blooms<br/>to begin gathering</div>}</div><div className="preview-flower-row">{selected.length ? selected.join(' · ') : <span>Your flowers will gather here</span>}</div><div className="preview-rule"/><p className="preview-message">“I saw these and<br/>thought of you.”</p><span className="preview-signoff">with love, always</span></div><span className="preview-caption">YOUR BOUQUET, YOUR WORDS</span></div>
+      <div className="studio-preview"><div className="preview-card"><span className="preview-kicker">A NOTE FOR SOMEONE</span><div className={`bouquet-art ${selected.length ? 'has-flowers' : ''}`} aria-label="Your bouquet preview"><div className="bouquet-back-wrap"/>{selected.length ? selected.map((f,i)=><div key={f} className={`bouquet-stem stem-${i%7}`} style={{zIndex: 2 + (i%3)}}><FlowerIllustration species={f}/></div>) : <div className="bouquet-empty">Choose blooms<br/>to begin gathering</div>}<div className="bouquet-paper"><span className="paper-fold paper-fold-left"/><span className="paper-fold paper-fold-right"/></div><div className="bouquet-ribbon"><span className="ribbon-knot"/><span className="ribbon-loop ribbon-loop-left"/><span className="ribbon-loop ribbon-loop-right"/><span className="ribbon-tail ribbon-tail-left"/><span className="ribbon-tail ribbon-tail-right"/></div></div><div className="preview-flower-row">{selected.length ? selected.join(' · ') : <span>Your flowers will gather here</span>}</div><div className="preview-rule"/><p className="preview-message">“I saw these and<br/>thought of you.”</p><span className="preview-signoff">with love, always</span></div><span className="preview-caption">YOUR BOUQUET, YOUR WORDS</span></div>
     </section>
 
     <section className="keepsakes section-pad" id="keepsakes"><p className="eyebrow">MADE JUST FOR THEM · 03</p><h2>Some things are<br/><em>worth keeping.</em></h2><p className="keepsake-copy">Have a special idea in mind? From a one-of-a-kind digital gift to a custom keepsake, tell us a little about it and we'll dream it up together.</p><a className="outline-link" href="mailto:hello@dear-always.example?subject=Custom%20keepsake%20enquiry">Tell us your idea <span>↗</span></a><Sprig className="keepsake-sprig"/></section>
