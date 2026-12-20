@@ -7,3 +7,5 @@ Vintage botanical field guide: warm ivory, muted sage, naturalistic floral artwo
 
 ## Development
 The active build is developed on `preview/foundation` first. No production deployment or merge is performed without approval.
+
+Preview build trigger: December 20, 2026.
