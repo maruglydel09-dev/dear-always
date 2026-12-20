@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import FlowerIllustration from './components/FlowerIllustration.jsx';
 
 const flowers = [
