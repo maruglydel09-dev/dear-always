@@ -1,71 +1,120 @@
 import React, { useId } from 'react';
 
-const botanical = {
-  'Garden Rose': ['rose', '#e9a99b', '#b85f62', '#f6d5c8', 34, 9],
-  'Sweet Pea': ['ruffle', '#e8b0c0', '#a96683', '#f8dce0', 5, 12],
-  'Cosmos': ['daisy', '#f3e5d2', '#c58b65', '#fff8e9', 8, 12],
-  'Anemone': ['anemone', '#f1e8dc', '#3e4140', '#fffaf1', 8, 11],
-  'Peony': ['ruffle', '#f3c1c4', '#c8797c', '#fff0e8', 7, 17],
-  'Tulip': ['cup', '#e9a477', '#9f5e54', '#f8d3aa', 6, 14],
-  'Ranunculus': ['rose', '#f1c17e', '#bd795f', '#fff0c9', 28, 8],
-  'Dahlia': ['point', '#c77b83', '#753f51', '#f0b4ad', 16, 8],
-  'Hydrangea': ['cluster', '#a9b6d2', '#697d9f', '#e0d8ec', 5, 5],
-  'Lavender': ['spike', '#a78bbd', '#78618f', '#d8c8e5', 5, 5],
-  "Baby's Breath": ['spray', '#f5eadd', '#c4a28d', '#fffaf0', 5, 4],
-  'Lily of the Valley': ['bell', '#f4eee0', '#a9a58a', '#fffdf5', 6, 8],
-  'Marigold': ['ruffle', '#e9a63d', '#a95b25', '#ffda7a', 20, 8],
-  'Poppy': ['cup', '#e56d61', '#553d37', '#f6b0a0', 4, 18],
-  'Iris': ['iris', '#8988bc', '#514f85', '#c5c6e5', 3, 17],
-  'Forget-me-not': ['tiny', '#8eafd0', '#e4c76e', '#d5e6f3', 5, 5],
-  'Chamomile': ['daisy', '#fff7e9', '#d8a94f', '#fffdf5', 13, 5],
-  'Bluebell': ['bell', '#9ba9d1', '#626f9c', '#d2d8ec', 7, 9],
-  'Stock': ['cluster', '#d8a4b4', '#a66c84', '#f0d4da', 7, 6],
-  'Waxflower': ['tiny', '#e8b9b5', '#b77e78', '#fff0e8', 5, 5],
+const flowers = {
+  'Garden Rose': {type:'rose', petal:'#e6a39a', shadow:'#a9535d', glow:'#f8d8ca', count:9},
+  'Sweet Pea': {type:'sweetpea', petal:'#d99caf', shadow:'#9b617b', glow:'#f8dce1', count:5},
+  'Cosmos': {type:'daisy', petal:'#f5e8d7', shadow:'#c28a71', glow:'#fffaf0', count:8},
+  'Anemone': {type:'anemone', petal:'#eee4d8', shadow:'#383e3d', glow:'#fffaf2', count:8},
+  'Peony': {type:'peony', petal:'#edb4bd', shadow:'#b66c7b', glow:'#fff0e9', count:10},
+  'Tulip': {type:'tulip', petal:'#e8a17d', shadow:'#a95855', glow:'#f8d3b5', count:6},
+  'Ranunculus': {type:'ranunculus', petal:'#edbd83', shadow:'#b87959', glow:'#fff0cf', count:12},
+  'Dahlia': {type:'dahlia', petal:'#bd7480', shadow:'#713d50', glow:'#f2b9b2', count:14},
+  'Hydrangea': {type:'hydrangea', petal:'#a7b5d0', shadow:'#687b9d', glow:'#e0dced', count:5},
+  'Lavender': {type:'lavender', petal:'#a28ab9', shadow:'#69537f', glow:'#d9c8e6', count:5},
+  "Baby's Breath": {type:'babysbreath', petal:'#f4e9dd', shadow:'#c7a995', glow:'#fffdf6', count:5},
+  'Lily of the Valley': {type:'lilyvalley', petal:'#f3eddf', shadow:'#aaa58d', glow:'#fffdf5', count:6},
+  'Marigold': {type:'marigold', petal:'#e8a33b', shadow:'#a95624', glow:'#ffdb7b', count:16},
+  'Poppy': {type:'poppy', petal:'#df6b60', shadow:'#713e3c', glow:'#f8b7a3', count:5},
+  'Iris': {type:'iris', petal:'#8586b7', shadow:'#4d4b7d', glow:'#c9c8e6', count:3},
+  'Forget-me-not': {type:'forgetmenot', petal:'#8caed1', shadow:'#587caa', glow:'#d7e8f4', count:5},
+  'Chamomile': {type:'daisy', petal:'#fff7e9', shadow:'#d2a04a', glow:'#fffefa', count:13},
+  'Bluebell': {type:'bluebell', petal:'#9aa9d0', shadow:'#5e6c9a', glow:'#d7dced', count:7},
+  'Stock': {type:'stock', petal:'#d5a0b1', shadow:'#99637c', glow:'#f2d8df', count:7},
+  'Waxflower': {type:'waxflower', petal:'#e5b6b1', shadow:'#b47776', glow:'#fff0e9', count:5},
 };
-const leaves = <g fill="url(#leaf)" stroke="#61745f" strokeWidth=".9">
-  <path d="M94 245C58 218 39 226 28 242C49 263 76 263 94 245Z"/><path d="M97 216C127 188 150 194 164 207C147 231 119 235 97 216Z"/>
-  <path d="M95 183C66 160 57 140 62 120C87 137 103 159 95 183Z"/><path d="M104 154C130 130 137 108 129 91C107 108 98 132 104 154Z"/>
-</g>;
-function Bloom({kind,base,deep,light,count,width}) {
-  if(kind==='cluster'||kind==='spray'||kind==='spike'||kind==='tiny'||kind==='bell') {
-    const total=kind==='cluster'?15:kind==='spray'?18:kind==='spike'?22:kind==='tiny'?12:8;
-    return <g>{Array.from({length:total},(_,i)=>{
-      const x=kind==='cluster'?68+(i%5)*14:kind==='spray'?48+(i%6)*18:kind==='spike'?86+(i%3)*8:kind==='bell'?65+(i%4)*18:58+(i%4)*22;
-      const y=kind==='cluster'?85+Math.floor(i/5)*14:kind==='spray'?75+Math.floor(i/6)*28:kind==='spike'?52+i*7:kind==='bell'?85+Math.floor(i/4)*33:85+Math.floor(i/4)*34;
-      return <g key={i} transform={`translate(${x} ${y}) rotate(${(i%5-2)*12})`}>
-        {kind==='bell'?<path d="M-5 -9Q-7 1 -10 5Q0 12 10 5Q7 1 5 -9Q0 -13 -5 -9Z" fill={base} stroke={deep} strokeWidth=".8"/>:
-        kind==='tiny'?<g>{Array.from({length:5},(_,j)=><ellipse key={j} cx="0" cy="-4" rx="2.6" ry="4" fill={base} stroke={deep} strokeWidth=".35" transform={`rotate(${j*72})`}/>)}</g>:
-        kind==='spike'?<ellipse cx="0" cy="0" rx="4" ry="7" fill={base} stroke={deep} strokeWidth=".5"/>:
-        <g>{Array.from({length:5},(_,j)=><ellipse key={j} cx="0" cy="-4.5" rx="3.4" ry="5" fill={base} stroke={deep} strokeWidth=".45" transform={`rotate(${j*72})`}/>)}</g>}
-        <circle r={kind==='tiny'?1.1:2.1} fill={light}/>
-      </g>;
-    })}</g>;
-  }
-  const petal = kind==='point'?'M0 -13Q-7 -32 0 -48Q7 -32 0 -13Z':kind==='iris'?'M0 -12Q-18 -48 0 -58Q18 -48 0 -12Z':kind==='cup'?'M-10 -9Q-22 -42 -9 -48Q0 -52 0 -22Q0 -52 9 -48Q22 -42 10 -9Q0 1 -10 -9Z':'M0 -12C-18 -28 -18 -49 0 -53C18 -49 18 -28 0 -12Z';
-  const layers=kind==='rose'?3:kind==='ruffle'?2:1;
-  return <g transform="translate(96 105)">
-    {Array.from({length:layers},(_,layer)=><g key={layer} transform={`scale(${1-layer*.19})`}>
-      {Array.from({length:count},(_,i)=><path key={i} d={petal} transform={`rotate(${i*360/count+(layer%2?180/count:0)})`} fill={layer===0?base:layer===1?light:deep} stroke={deep} strokeWidth=".8" opacity={layer===0?.92:.88}/>)}
-    </g>)}
-    {kind==='iris'&&<g fill={light} stroke={deep} strokeWidth=".8"><path d="M-4 -10Q-23 4 -34 18Q-12 19 0 2Q12 19 34 18Q23 4 4 -10Z"/></g>}
-    <circle r={kind==='anemone'?16:kind==='poppy'?11:kind==='daisy'?8:kind==='cup'?5:7} fill={deep}/>
-    {Array.from({length:24},(_,i)=><circle key={i} cx={Math.cos(i*Math.PI/12)*5} cy={Math.sin(i*Math.PI/12)*5} r="1" fill={light}/>)}
+
+function Leaf({x,y,rotate=0,scale=1}) {
+  return <g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}>
+    <path d="M0 0C-22 -15 -28 -39 -7 -57C13 -45 20 -20 0 0Z" fill="url(#leafFill)" stroke="#647b61" strokeWidth="1"/>
+    <path d="M0 0Q-3 -28 -7 -55M-4 -25L-17 -37M-2 -15L10 -30" fill="none" stroke="#82947a" strokeWidth=".8" opacity=".8"/>
+    <path d="M-7 -53Q2 -42 2 -27" fill="none" stroke="#e1e2ce" strokeWidth="1" opacity=".65"/>
   </g>;
 }
+
+function Petal({d,fill,stroke,opacity=1}) {
+  return <path d={d} fill={fill} stroke={stroke} strokeWidth="1" strokeLinejoin="round" opacity={opacity}/>;
+}
+
+function MainBloom({type,petal,shadow,glow,count,grad}) {
+  const rose = type==='rose'||type==='ranunculus';
+  const radial = (n, path, scale=1, fill=grad, offset=0) => Array.from({length:n},(_,i)=>
+    <Petal key={i} d={path} fill={fill} stroke={shadow} opacity={.96} />
+  );
+  if(type==='tulip') return <g transform="translate(96 103)">
+    <path d="M-30 5C-39 -28 -26 -56 -7 -49Q0 -44 0 -22Q5 -56 20 -49C39 -38 34 -10 27 5Q0 24 -30 5Z" fill={grad} stroke={shadow} strokeWidth="1.4"/>
+    <path d="M-25 -4Q-17 -26 -9 -37M0 -12Q2 -31 1 -44M22 -4Q18 -25 13 -37" fill="none" stroke={glow} strokeWidth="2" opacity=".65"/>
+    <path d="M-29 3Q0 18 28 3" fill="none" stroke={shadow} strokeWidth="1"/>
+  </g>;
+  if(type==='iris') return <g transform="translate(96 102)">
+    <path d="M-8 3C-27 -31 -18 -61 0 -65C18 -61 27 -31 8 3Z" fill={grad} stroke={shadow} strokeWidth="1.2"/>
+    <path d="M-5 5C-43 -20 -49 3 -31 23Q-15 34 0 10Q15 34 31 23C49 3 43 -20 5 5Z" fill={petal} stroke={shadow} strokeWidth="1.2"/>
+    <path d="M-5 -47Q0 -24 0 2M-29 9Q-13 10 0 3Q13 10 29 9" fill="none" stroke={glow} strokeWidth="2" opacity=".75"/>
+    <path d="M-10 9Q0 1 10 9L4 24H-4Z" fill="#e5bf78" opacity=".9"/>
+  </g>;
+  if(type==='poppy'||type==='anemone'||type==='sweetpea') {
+    const p = type==='sweetpea'?'M0 -9C-27 -13 -35 -35 -17 -45C-4 -53 2 -33 0 -18C6 -49 31 -51 35 -31C38 -12 16 -5 0 -9Z':'M0 -9C-25 -19 -35 -42 -20 -52C-7 -60 0 -36 0 -18C2 -50 24 -60 34 -43C43 -26 19 -10 0 -9Z';
+    return <g transform="translate(96 104)">
+      {Array.from({length:count},(_,i)=><g key={i} transform={`rotate(${i*360/count})`}><Petal d={p} fill={grad} stroke={shadow}/><path d="M0 -13Q-4 -28 -12 -42" fill="none" stroke={glow} strokeWidth="1.3" opacity=".7"/></g>)}
+      {type==='sweetpea'&&<path d="M-8 -5Q-22 8 -13 20Q-2 25 2 8Q11 25 23 16Q27 3 8 -7Z" fill={glow} stroke={shadow} strokeWidth="1"/>}
+      <circle r={type==='anemone'?15: type==='poppy'?9:6} fill={shadow}/>
+      {Array.from({length:36},(_,i)=><circle key={i} cx={Math.cos(i*Math.PI/18)*10} cy={Math.sin(i*Math.PI/18)*10} r="1.15" fill={i%2?glow:'#d8b16f'}/>)}
+    </g>;
+  }
+  const shape = type==='dahlia'?'M0 -13L-7 -51Q0 -60 7 -51Z':
+    type==='marigold'?'M0 -12C-12 -25 -11 -43 0 -51C11 -43 12 -25 0 -12Z':
+    type==='peony'?'M0 -12C-21 -19 -25 -45 -10 -52C3 -57 8 -37 0 -12Z':
+    type==='daisy'?'M0 -12C-8 -24 -9 -44 0 -53C9 -44 8 -24 0 -12Z':
+    'M0 -12C-17 -25 -17 -46 0 -53C17 -46 17 -25 0 -12Z';
+  const layers=type==='rose'?4:type==='ranunculus'?5:type==='peony'?3:type==='dahlia'?2:1;
+  return <g transform="translate(96 104)">
+    {Array.from({length:layers},(_,layer)=>{
+      const n=type==='dahlia'?count:type==='marigold'?count:type==='peony'?count-layer*2:rose?count-layer*2:count;
+      return <g key={layer} transform={`scale(${1-layer*.17}) rotate(${layer%2?180/n:0})`}>
+        {Array.from({length:n},(_,i)=><g key={i} transform={`rotate(${i*360/n})`}>
+          <Petal d={shape} fill={layer%2===0?grad:petal} stroke={shadow} opacity={.96}/>
+          <path d="M0 -17Q-2 -30 0 -45" stroke={glow} strokeWidth="1.1" fill="none" opacity=".72"/>
+        </g>)}
+      </g>;
+    })}
+    <circle r={type==='anemone'?15: type==='daisy'?8:rose?8:6} fill={type==='daisy'?shadow:shadow}/>
+    {Array.from({length:type==='daisy'?20:28},(_,i)=><circle key={i} cx={Math.cos(i*Math.PI/14)*5} cy={Math.sin(i*Math.PI/14)*5} r="1" fill={glow}/>)}
+  </g>;
+}
+
+function SprayBloom({type,petal,shadow,glow,grad}) {
+  const cluster = type==='hydrangea'||type==='stock';
+  const tiny = type==='forgetmenot'||type==='waxflower'||type==='babysbreath';
+  const total=type==='hydrangea'?13:type==='stock'?18:type==='lavender'?20:type==='lilyvalley'?7:type==='bluebell'?8:tiny?12:10;
+  return <g>{Array.from({length:total},(_,i)=>{
+    const x=type==='lavender'?91+(i%3-1)*8:type==='lilyvalley'?73+(i%4)*12:type==='bluebell'?72+(i%4)*13:cluster?52+(i%5)*19:48+(i%6)*19;
+    const y=type==='lavender'?45+i*8:type==='lilyvalley'?80+Math.floor(i/4)*34:type==='bluebell'?76+Math.floor(i/4)*39:cluster?73+Math.floor(i/5)*18:72+Math.floor(i/6)*34;
+    const r=type==='babysbreath'?3.2:type==='waxflower'?4.5:tiny?5:cluster?7:6;
+    return <g key={i} transform={`translate(${x} ${y}) rotate(${(i%5-2)*13})`}>
+      {type==='lilyvalley'||type==='bluebell'?<path d={`M-${r} -${r}Q-${r*1.8} ${r} 0 ${r*1.5}Q${r*1.8} ${r} ${r} -${r}Q0 -${r*1.8} -${r} -${r}Z`} fill={grad} stroke={shadow} strokeWidth=".8"/>:
+      Array.from({length:tiny?5:4},(_,j)=><ellipse key={j} cx="0" cy={-r*.65} rx={r*.55} ry={r} transform={`rotate(${j*(tiny?72:90)})`} fill={grad} stroke={shadow} strokeWidth=".55"/>)}
+      <circle r={tiny?1.3:2.1} fill={type==='forgetmenot'?'#e6c76f':glow}/>
+      {type==='hydrangea'&&<path d={`M-${r} 0L${r} 0M0 -${r}L0 ${r}`} stroke={glow} strokeWidth=".6" opacity=".7"/>}
+    </g>;
+  })}</g>;
+}
+
 export default function FlowerIllustration({species,className=''}) {
-  const uid=useId().replace(/:/g,'');
-  const [kind,base,deep,light,count,width]=botanical[species]||botanical['Garden Rose'];
-  return <svg className={`flower-illustration ${className}`} viewBox="0 0 190 290" role="img" aria-label={`${species} detailed botanical flower illustration`} xmlns="http://www.w3.org/2000/svg">
+  const id=useId().replace(/:/g,'');
+  const f=flowers[species]||flowers['Garden Rose'];
+  const grad=`url(#petal-${id})`;
+  const spray=['hydrangea','stock','lavender','babysbreath','lilyvalley','marigold','bluebell','forgetmenot','waxflower'].includes(f.type);
+  return <svg className={`flower-illustration ${className}`} viewBox="0 0 190 290" role="img" aria-label={`${species}, botanical flower illustration`} xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c5cfb4"/><stop offset=".55" stopColor="#91a182"/><stop offset="1" stopColor="#61785f"/></linearGradient>
-      <radialGradient id={`petal-${uid}`}><stop stopColor={light}/><stop offset=".65" stopColor={base}/><stop offset="1" stopColor={deep}/></radialGradient>
+      <radialGradient id={`petal-${id}`} cx="38%" cy="27%" r="78%"><stop stopColor={f.glow}/><stop offset=".48" stopColor={f.petal}/><stop offset="1" stopColor={f.shadow}/></radialGradient>
+      <linearGradient id="leafFill" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d4d9bd"/><stop offset=".48" stopColor="#93a486"/><stop offset="1" stopColor="#60775f"/></linearGradient>
+      <filter id={`soft-${id}`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".45"/></filter>
     </defs>
-    <g style={{'--leaf-gradient':`url(#leaf-${uid})`}}>
-      <path d="M96 280C93 232 103 188 96 146" fill="none" stroke="#71836e" strokeWidth="2.4" strokeLinecap="round"/>
-      {leaves}
-      <path d="M95 251Q66 249 29 242M97 216Q128 210 161 207M95 183Q76 154 62 120M104 154Q120 126 129 91" fill="none" stroke="#60765f" strokeWidth=".8" opacity=".8"/>
-      <Bloom kind={kind} base={base} deep={deep} light={light} count={count} width={width}/>
-      <g fill="none" stroke={light} strokeWidth=".8" opacity=".8"><path d="M80 76Q91 92 94 110M112 66Q124 87 116 104M69 112Q80 119 89 119"/></g>
-    </g>
+    <path d="M96 280C91 232 103 183 96 133C92 104 94 88 96 73" fill="none" stroke="#657d62" strokeWidth="2.5" strokeLinecap="round"/>
+    <path d="M95 263Q79 250 66 229M98 235Q119 218 132 198M95 202Q75 185 67 162" fill="none" stroke="#839277" strokeWidth="1.2"/>
+    <Leaf x={94} y={251} rotate={-54} scale={.82}/><Leaf x={98} y={224} rotate={48} scale={.78}/><Leaf x={94} y={190} rotate={-42} scale={.67}/>
+    <path d="M95 280Q96 245 96 220" stroke="#b6c0a0" strokeWidth=".7" fill="none" opacity=".8"/>
+    {spray?<SprayBloom type={f.type} petal={f.petal} shadow={f.shadow} glow={f.glow} grad={grad}/>:<MainBloom type={f.type} petal={f.petal} shadow={f.shadow} glow={f.glow} count={f.count} grad={grad}/>}
+    <g fill="none" stroke={f.glow} strokeWidth=".8" opacity=".7"><path d="M76 84Q89 94 92 111M115 79Q125 93 119 109M65 111Q78 117 85 116"/></g>
+    <path d="M94 280Q98 284 104 281" stroke="#71836a" strokeWidth="1.2" fill="none"/>
   </svg>;
 }
