@@ -32,14 +32,16 @@ class StartupErrorBoundary extends React.Component {
   static getDerivedStateFromError(error) {
     return { error };
   }
-  componentDidCatch(error) {
-    showStartupError('The page opened, but a component failed: ' + (error?.message || String(error)));
+  componentDidCatch(error, info) {
+    console.error('Dear, Always render error:', error, info?.componentStack);
   }
   render() {
     if (this.state.error) {
-      return <div style={{ maxWidth: 620, margin: '0 auto', padding: 24, textAlign: 'center' }}>
+      const message = this.state.error?.message || String(this.state.error);
+      return <div style={{ maxWidth: 620, margin: '0 auto', padding: 24, textAlign: 'center', color: '#354238' }}>
         <h1 style={{ fontWeight: 400 }}>A little hiccup</h1>
-        <p>Dear, Always could not display its page. Please share the error message shown above.</p>
+        <p>Dear, Always could not display its page. Please share the error message shown below.</p>
+        <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', textAlign: 'left', padding: 16, background: '#eeece2', border: '1px solid #d9d8cb', font: '12px/1.6 monospace' }}>{message}</pre>
       </div>;
     }
     return this.props.children;
