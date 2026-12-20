@@ -23,9 +23,9 @@ const flowers = {
   'Waxflower': {type:'waxflower', petal:'#e5b6b1', shadow:'#b47776', glow:'#fff0e9', count:5},
 };
 
-function Leaf({x,y,rotate=0,scale=1}) {
+function Leaf({x,y,rotate=0,scale=1,leafId}) {
   return <g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}>
-    <path d="M0 0C-22 -15 -28 -39 -7 -57C13 -45 20 -20 0 0Z" fill="url(#leafFill)" stroke="#647b61" strokeWidth="1"/>
+    <path d="M0 0C-22 -15 -28 -39 -7 -57C13 -45 20 -20 0 0Z" fill={`url(#${leafId})`} stroke="#647b61" strokeWidth="1"/>
     <path d="M0 0Q-3 -28 -7 -55M-4 -25L-17 -37M-2 -15L10 -30" fill="none" stroke="#82947a" strokeWidth=".8" opacity=".8"/>
     <path d="M-7 -53Q2 -42 2 -27" fill="none" stroke="#e1e2ce" strokeWidth="1" opacity=".65"/>
   </g>;
@@ -106,12 +106,12 @@ export default function FlowerIllustration({species,className=''}) {
   return <svg className={`flower-illustration ${className}`} viewBox="0 0 190 290" role="img" aria-label={`${species}, botanical flower illustration`} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id={`petal-${id}`} cx="38%" cy="27%" r="78%"><stop stopColor={f.glow}/><stop offset=".48" stopColor={f.petal}/><stop offset="1" stopColor={f.shadow}/></radialGradient>
-      <linearGradient id="leafFill" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d4d9bd"/><stop offset=".48" stopColor="#93a486"/><stop offset="1" stopColor="#60775f"/></linearGradient>
+      <linearGradient id={`leafFill-${id}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d4d9bd"/><stop offset=".48" stopColor="#93a486"/><stop offset="1" stopColor="#60775f"/></linearGradient>
       <filter id={`soft-${id}`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".45"/></filter>
     </defs>
     <path d="M96 280C91 232 103 183 96 133C92 104 94 88 96 73" fill="none" stroke="#657d62" strokeWidth="2.5" strokeLinecap="round"/>
     <path d="M95 263Q79 250 66 229M98 235Q119 218 132 198M95 202Q75 185 67 162" fill="none" stroke="#839277" strokeWidth="1.2"/>
-    <Leaf x={94} y={251} rotate={-54} scale={.82}/><Leaf x={98} y={224} rotate={48} scale={.78}/><Leaf x={94} y={190} rotate={-42} scale={.67}/>
+    <Leaf x={94} y={251} rotate={-54} scale={.82} leafId={`leafFill-${id}`}/><Leaf x={98} y={224} rotate={48} scale={.78} leafId={`leafFill-${id}`}/><Leaf x={94} y={190} rotate={-42} scale={.67} leafId={`leafFill-${id}`}/>
     <path d="M95 280Q96 245 96 220" stroke="#b6c0a0" strokeWidth=".7" fill="none" opacity=".8"/>
     {spray?<SprayBloom type={f.type} petal={f.petal} shadow={f.shadow} glow={f.glow} grad={grad}/>:<MainBloom type={f.type} petal={f.petal} shadow={f.shadow} glow={f.glow} count={f.count} grad={grad}/>}
     <g fill="none" stroke={f.glow} strokeWidth=".8" opacity=".7"><path d="M76 84Q89 94 92 111M115 79Q125 93 119 109M65 111Q78 117 85 116"/></g>
