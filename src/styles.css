@@ -151,3 +151,33 @@ html{scroll-padding-top:112px}
 .bouquet-empty{z-index:3;inset:0 0 70px}
 .bouquet-art:not(.has-flowers) .bouquet-wrap-back{opacity:.45}
 @media(max-width:560px){.bouquet-art{height:224px}.bouquet-wrap-back{width:216px;height:157px}.bouquet-paper{width:166px;height:108px}.bouquet-stem{height:174px;bottom:68px}}
+
+
+/* Korean florist wrap: broad fan silhouette, overlapping sheets, and gathered neck */
+.bouquet-art{height:242px;overflow:visible}
+.bouquet-wrap-back{position:absolute;z-index:1;left:50%;bottom:32px;width:248px;height:188px;transform:translateX(-50%);clip-path:polygon(0 0,18% 9%,32% 2%,50% 11%,68% 2%,82% 9%,100% 0,88% 65%,69% 84%,50% 100%,31% 84%,12% 65%);background:linear-gradient(100deg,#c9bca8 0%,#e8dfd0 16%,#f5f0e5 38%,#e9dfce 61%,#d2c4ad 82%,#bfb098 100%);filter:drop-shadow(0 5px 5px rgba(54,47,37,.17))}
+.bouquet-wrap-back:after{content:"";position:absolute;inset:9px 12px 13px;clip-path:polygon(0 0,18% 9%,32% 2%,50% 11%,68% 2%,82% 9%,100% 0,87% 65%,50% 100%,13% 65%);background:linear-gradient(105deg,rgba(255,255,255,.28),transparent 24%,rgba(255,255,255,.24) 50%,transparent 76%,rgba(104,86,64,.1))}
+.wrap-back-fold{position:absolute;top:0;height:100%;width:48%;opacity:.56}
+.wrap-back-fold-left{left:0;background:linear-gradient(115deg,rgba(255,255,255,.6),transparent 72%);clip-path:polygon(0 0,100% 8%,68% 100%,12% 65%)}
+.wrap-back-fold-right{right:0;background:linear-gradient(245deg,rgba(122,102,76,.2),transparent 70%);clip-path:polygon(100% 0,0 8%,32% 100%,88% 65%)}
+.bouquet-wrap-side{position:absolute;z-index:4;bottom:22px;width:94px;height:145px;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(61,50,38,.12))}
+.bouquet-wrap-side-left{left:calc(50% - 112px);background:linear-gradient(110deg,#c6b79e,#eee5d4 70%);clip-path:polygon(0 0,100% 18%,80% 74%,100% 100%,18% 79%)}
+.bouquet-wrap-side-right{right:calc(50% - 112px);background:linear-gradient(250deg,#c6b79e,#eee5d4 70%);clip-path:polygon(100% 0,0 18%,20% 74%,0 100%,82% 79%)}
+.bouquet-paper{z-index:5;bottom:1px;left:50%;width:174px;height:118px;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,83% 68%,50% 100%,17% 68%);background:linear-gradient(100deg,#c6b69b 0%,#e7dcc7 21%,#f7f1e5 50%,#e5d9c4 79%,#c2b294 100%);filter:drop-shadow(0 4px 4px rgba(54,49,39,.2))}
+.bouquet-paper:before{inset:7px 9px 10px;clip-path:polygon(0 0,100% 0,82% 67%,50% 100%,18% 67%);border:1px solid rgba(255,255,255,.62)}
+.bouquet-paper .paper-fold{z-index:2;top:0;height:100%;width:50%;opacity:.78}
+.bouquet-paper .paper-fold-left{left:0;background:linear-gradient(115deg,rgba(255,255,255,.66),transparent 78%);clip-path:polygon(0 0,100% 0,48% 100%,18% 68%)}
+.bouquet-paper .paper-fold-right{right:0;background:linear-gradient(245deg,rgba(125,103,75,.2),transparent 74%);clip-path:polygon(0 0,100% 0,82% 68%,52% 100%)}
+.wrap-front-seam{position:absolute;z-index:3;left:50%;top:5px;width:1px;height:88px;background:rgba(155,135,105,.24);transform:rotate(1deg)}
+.bouquet-stem{z-index:2;bottom:73px;height:180px;width:92px}
+.bouquet-stem.stem-0{left:calc(50% - 48px);transform:translate(-50%,-8px) rotate(-34deg) scale(.73)}
+.bouquet-stem.stem-1{left:calc(50% + 40px);transform:translate(-50%,-18px) rotate(31deg) scale(.77)}
+.bouquet-stem.stem-2{left:calc(50% - 12px);transform:translate(-50%,-31px) rotate(-12deg) scale(.94)}
+.bouquet-stem.stem-3{left:calc(50% + 15px);transform:translate(-50%,-3px) rotate(20deg) scale(.82)}
+.bouquet-stem.stem-4{left:calc(50% - 61px);transform:translate(-50%,2px) rotate(-45deg) scale(.66)}
+.bouquet-stem.stem-5{left:calc(50% + 59px);transform:translate(-50%,-13px) rotate(43deg) scale(.68)}
+.bouquet-stem.stem-6{left:calc(50% + 1px);transform:translate(-50%,-39px) rotate(4deg) scale(.98)}
+.bouquet-ribbon{z-index:7;bottom:28px;transform:translateX(-50%) scale(1.12)}
+.bouquet-art:not(.has-flowers) .bouquet-wrap-side{opacity:.42}
+.bouquet-art:not(.has-flowers) .bouquet-wrap-back{opacity:.48}
+@media(max-width:560px){.bouquet-art{height:238px}.bouquet-wrap-back{width:232px;height:177px}.bouquet-wrap-side{width:86px;height:137px}.bouquet-wrap-side-left{left:calc(50% - 105px)}.bouquet-wrap-side-right{right:calc(50% - 105px)}.bouquet-paper{width:164px;height:111px}.bouquet-stem{height:176px;bottom:70px}}
