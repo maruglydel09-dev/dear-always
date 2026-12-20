@@ -128,3 +128,26 @@ html{scroll-padding-top:112px}
  .bouquet-stem{height:180px;width:88px;bottom:48px}
  .bouquet-paper{width:170px;height:139px}
 }
+
+
+/* Florist-style bouquet wrapper: flared back collar, folded front paper, gathered neck */
+.bouquet-art{height:224px;overflow:visible}
+.bouquet-wrap-back{position:absolute;z-index:1;left:50%;bottom:36px;width:226px;height:164px;transform:translateX(-50%);background:linear-gradient(105deg,#c9b99d 0%,#e9dfca 18%,#f4ecd9 48%,#e5d8c0 78%,#c5b596 100%);clip-path:polygon(3% 0,27% 8%,50% 0,73% 8%,97% 0,86% 63%,66% 88%,50% 100%,34% 88%,14% 63%);filter:drop-shadow(0 3px 4px rgba(58,49,36,.17))}
+.bouquet-wrap-back:before{content:"";position:absolute;inset:8px 10px 12px;background:linear-gradient(110deg,rgba(255,255,255,.42),transparent 38%,rgba(255,255,255,.18) 62%,transparent);clip-path:polygon(3% 0,27% 8%,50% 0,73% 8%,97% 0,84% 62%,50% 100%,16% 62%)}
+.bouquet-paper{z-index:5;bottom:-3px;left:50%;width:174px;height:112px;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,82% 72%,50% 100%,18% 72%);background:linear-gradient(100deg,#cbb99b 0%,#e8ddc8 23%,#f5eddf 50%,#e5d8c1 78%,#c6b596 100%);filter:drop-shadow(0 4px 4px rgba(54,49,39,.18))}
+.bouquet-paper:before{inset:7px 9px 9px;clip-path:polygon(0 0,100% 0,81% 70%,50% 100%,19% 70%)}
+.paper-fold{top:0;height:100%;width:51%;opacity:.8}
+.paper-fold-left{left:0;background:linear-gradient(115deg,rgba(255,255,255,.52),rgba(255,255,255,0) 78%);clip-path:polygon(0 0,100% 0,48% 100%,18% 70%)}
+.paper-fold-right{right:0;background:linear-gradient(245deg,rgba(120,100,72,.17),transparent 72%);clip-path:polygon(0 0,100% 0,82% 70%,52% 100%)}
+.bouquet-stem{z-index:2;bottom:68px;height:178px;width:92px}
+.bouquet-stem.stem-0{left:calc(50% - 47px);transform:translate(-50%,-7px) rotate(-34deg) scale(.72)}
+.bouquet-stem.stem-1{left:calc(50% + 39px);transform:translate(-50%,-16px) rotate(31deg) scale(.77)}
+.bouquet-stem.stem-2{left:calc(50% - 13px);transform:translate(-50%,-29px) rotate(-12deg) scale(.94)}
+.bouquet-stem.stem-3{left:calc(50% + 14px);transform:translate(-50%,-2px) rotate(20deg) scale(.82)}
+.bouquet-stem.stem-4{left:calc(50% - 59px);transform:translate(-50%,3px) rotate(-45deg) scale(.66)}
+.bouquet-stem.stem-5{left:calc(50% + 57px);transform:translate(-50%,-12px) rotate(43deg) scale(.68)}
+.bouquet-stem.stem-6{left:calc(50% + 1px);transform:translate(-50%,-36px) rotate(4deg) scale(.98)}
+.bouquet-ribbon{z-index:7;bottom:27px;left:50%;transform:translateX(-50%) scale(1.04)}
+.bouquet-empty{z-index:3;inset:0 0 70px}
+.bouquet-art:not(.has-flowers) .bouquet-wrap-back{opacity:.45}
+@media(max-width:560px){.bouquet-art{height:224px}.bouquet-wrap-back{width:216px;height:157px}.bouquet-paper{width:166px;height:108px}.bouquet-stem{height:174px;bottom:68px}}
