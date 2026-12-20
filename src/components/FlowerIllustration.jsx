@@ -1,3 +1,4 @@
+import React from 'react';
 const palette = ['#a95f58', '#b77c83', '#d6b38a', '#7c8b70'];
 
 function Rose() { return <g>
