@@ -102,7 +102,7 @@ export default function FlowerIllustration({species,className=''}) {
   const id=useId().replace(/:/g,'');
   const f=flowers[species]||flowers['Garden Rose'];
   const grad=`url(#petal-${id})`;
-  const spray=['hydrangea','stock','lavender','babysbreath','lilyvalley','marigold','bluebell','forgetmenot','waxflower'].includes(f.type);
+  const spray=['hydrangea','stock','lavender','babysbreath','lilyvalley','bluebell','forgetmenot','waxflower'].includes(f.type);
   return <svg className={`flower-illustration ${className}`} viewBox="0 0 190 290" role="img" aria-label={`${species}, botanical flower illustration`} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id={`petal-${id}`} cx="38%" cy="27%" r="78%"><stop stopColor={f.glow}/><stop offset=".48" stopColor={f.petal}/><stop offset="1" stopColor={f.shadow}/></radialGradient>
