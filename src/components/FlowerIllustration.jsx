@@ -57,7 +57,7 @@ export default function FlowerIllustration({species,className=''}) {
   const [kind,base,deep,light,count,width]=botanical[species]||botanical['Garden Rose'];
   return <svg className={`flower-illustration ${className}`} viewBox="0 0 190 290" role="img" aria-label={`${species} detailed botanical flower illustration`} xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id={`leaf-${uid}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c5cfb4"/><stop offset=".55" stopColor="#91a182"/><stop offset="1" stopColor="#61785f"/></linearGradient>
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c5cfb4"/><stop offset=".55" stopColor="#91a182"/><stop offset="1" stopColor="#61785f"/></linearGradient>
       <radialGradient id={`petal-${uid}`}><stop stopColor={light}/><stop offset=".65" stopColor={base}/><stop offset="1" stopColor={deep}/></radialGradient>
     </defs>
     <g style={{'--leaf-gradient':`url(#leaf-${uid})`}}>
